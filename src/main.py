@@ -244,19 +244,19 @@ gpServersData: list[dict] = [];
 
 def ParseServersConfig( config: list[dict] ) -> None:
 
-    for i, o in enumerate( config ):
+    # Keep each process and retry count with its listening port across reloads.
+    previous = { server[ "port" ]: server for server in gpServersData };
+    gpServersData.clear();
 
-        if i >= len(gpServersData):
-            gpServersData.append({});
-
-        curConfig: dict = gpServersData[i];
-        curConfig[ "config" ] = o;
-        curConfig[ "port" ] = o[ "port" ];
-        curConfig[ "fails" ] = curConfig.get( "fails", 0 );
-        curConfig[ "proc" ] = curConfig.get( "proc", None );
-
-        # -TODO Is this necesary? Isn't curConfig a reference?
-        gpServersData[i] = curConfig;
+    for server in config:
+        port: int = server[ "port" ];
+        state = previous.pop( port, {} );
+        gpServersData.append({
+            "config": server,
+            "port": port,
+            "fails": state.get( "fails", 0 ),
+            "proc": state.get( "proc" )
+        });
 
 def Print( msg: str ) -> None:
 
