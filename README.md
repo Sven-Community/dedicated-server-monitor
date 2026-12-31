@@ -1,6 +1,6 @@
 # Sven Co-op Dedicated Server Monitor
 
-A robust, lightweight Python-based automated monitoring system designed specifically for **Sven Co-op Dedicated Servers (`svends.exe`)**. 
+A robust, lightweight Python-based automated monitoring system designed primarly for **Sven Co-op Dedicated Servers (`svends.exe`)** but should work in other gold source games. 
 
 Unlike simple process-checkers, this monitor uses real-time **A2S_INFO UDP network queries (HLQuery protocol)** to detect not only complete crashes but also **silent server freezes** (such as infinite code loops caused by unstable AMX Mod X plugins). If a server stops responding to network queries, the script forcefully kills its entire process tree and cleanly restarts it.
 
